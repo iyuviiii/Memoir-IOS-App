@@ -30,6 +30,7 @@ class AddScreenViewController: UIViewController {
     
     override func viewDidLoad() {
         super.viewDidLoad()
+       
         setupUI()
         setupPlaceholder()
         setupBlur()
@@ -108,9 +109,10 @@ class AddScreenViewController: UIViewController {
         
     }
     
-//    MARK: - Cloudninary Code
-    
+//    MARK: - Cloudninary Upload
+
     func uploadImageToCloudinary(image: UIImage, completion: @escaping (String?) -> Void) {
+        // Convert image to JPEG data
         
         guard let data = image.jpegData(compressionQuality: 0.7) else {
             completion(nil)
@@ -376,7 +378,7 @@ extension AddScreenViewController {
         ButtonBlur.layer.borderWidth = 0.6
         ButtonBlur.layer.borderColor = UIColor.white.withAlphaComponent(1).cgColor
         
-        // Outer glow (concentric feel)
+        // Outer glow (concentric)
         ButtonBlur.layer.shadowColor = UIColor.systemBlue.cgColor
         ButtonBlur.layer.shadowOpacity = 0.6
         ButtonBlur.layer.shadowRadius = 10
@@ -385,11 +387,11 @@ extension AddScreenViewController {
     
     func setupBackground() {
         let bgImageView = UIImageView(frame: view.bounds)
-        bgImageView.image = UIImage(named: "Subs") // apna image naam
+        bgImageView.image = UIImage(named: "Subs")
         bgImageView.contentMode = .scaleAspectFill
         bgImageView.translatesAutoresizingMaskIntoConstraints = false
         
-        view.insertSubview(bgImageView, at: 0) // sabse peeche daal diya
+        view.insertSubview(bgImageView, at: 0)
         
         NSLayoutConstraint.activate([
             bgImageView.topAnchor.constraint(equalTo: view.topAnchor),
@@ -444,8 +446,6 @@ extension AddScreenViewController {
         let blurView = UIVisualEffectView(effect: blur)
         blurView.frame = view.bounds
         blurView.autoresizingMask = [.flexibleWidth, .flexibleHeight]
-        
-        // thoda white tint (glass feel)
         view.backgroundColor = UIColor.white.withAlphaComponent(0.08)
         
         // rounded corners maintain
@@ -461,6 +461,7 @@ extension AddScreenViewController {
 }
 
 //MARK: - Open Camera and gallery
+
 extension AddScreenViewController {
     
     func openCamera() {
@@ -483,14 +484,14 @@ extension AddScreenViewController {
 }
 
 // MARK: - Image Picker Delegate
+
 extension AddScreenViewController: UIImagePickerControllerDelegate, UINavigationControllerDelegate {
     
-    func imagePickerController(_ picker: UIImagePickerController,
-                               didFinishPickingMediaWithInfo info: [UIImagePickerController.InfoKey : Any]) {
+    func imagePickerController(_ picker: UIImagePickerController,didFinishPickingMediaWithInfo info: [UIImagePickerController.InfoKey : Any]) {
         
        
         if let image = info[.originalImage] as? UIImage {
-            self.selectedImage = image   // IMPORTANT
+            self.selectedImage = image
             MemoImage.image = image
             MemoImage.contentMode = .scaleAspectFill
         }
@@ -504,6 +505,7 @@ extension AddScreenViewController: UIImagePickerControllerDelegate, UINavigation
 }
 
 // MARK: - Alert
+
 extension AddScreenViewController {
     
     func showAlert(message: String) {

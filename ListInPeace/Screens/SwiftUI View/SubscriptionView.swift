@@ -89,7 +89,7 @@ struct SubscriptionView: View {
                             .foregroundColor(.white)
                             .background(
                                 ZStack {
-                                    // 🔵 glow layer
+                                    // glow layer
                                     RoundedRectangle(cornerRadius: 20)
                                         .fill(Color.blue.opacity(0.25))
                                         .blur(radius: 10)

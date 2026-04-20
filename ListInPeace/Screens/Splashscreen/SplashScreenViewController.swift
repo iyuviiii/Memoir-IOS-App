@@ -19,7 +19,7 @@ class SplashScreenViewController: UIViewController {
         NameLabel.alpha = 0
         NameLabel.transform = CGAffineTransform(translationX: 0, y: 20)
        
-        // Start with transparent & smaller logo
+    
         LogoImage.alpha = 0.0
         LogoImage.transform = CGAffineTransform(scaleX: 0.8, y: 0.8)
         NameLabel.text = "Memoir"
@@ -33,7 +33,7 @@ class SplashScreenViewController: UIViewController {
     
     private func animateLogo() {
         
-        // Step 1: Logo fade-in
+       
         UIView.animate(withDuration: 1.0,
                        delay: 0.0,
                        options: .curveEaseOut,
@@ -42,7 +42,7 @@ class SplashScreenViewController: UIViewController {
             self.LogoImage.transform = .identity
         }, completion: { _ in
             
-            // Step 2: Label animate (AFTER logo)
+           
             UIView.animate(withDuration: 0.6,
                            delay: 0.2,
                            options: .curveEaseOut,
@@ -51,7 +51,7 @@ class SplashScreenViewController: UIViewController {
                 self.NameLabel.transform = .identity
             }, completion: { _ in
                 
-                // Step 3: Wait then fade out both
+               
                 DispatchQueue.main.asyncAfter(deadline: .now() + 0.8) {
                     
                     UIView.animate(withDuration: 0.8,
@@ -77,15 +77,15 @@ class SplashScreenViewController: UIViewController {
               let sceneDelegate = windowScene.delegate as? SceneDelegate,
               let window = sceneDelegate.window else { return }
         
-        // Replace this with ThoughtScreen class & xib name
+        // Replacing 
         let thoughtVC = ThoughtScreenViewController(nibName: "ThoughtScreenViewController", bundle: nil)
         
-        // Optional: Add a navigation controller if needed
+    
         let navVC = UINavigationController(rootViewController: thoughtVC)
         navVC.modalTransitionStyle = .crossDissolve
         navVC.modalPresentationStyle = .fullScreen
         
-        //Smooth fade transition
+       
         UIView.transition(with: window,duration: 0.5,options: .transitionCrossDissolve,animations: {
             window.rootViewController = navVC
         }, completion: nil)

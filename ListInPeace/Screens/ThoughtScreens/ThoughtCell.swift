@@ -34,7 +34,7 @@ class ThoughtCell: UITableViewCell {
         super.prepareForReuse()
         
         MemoImage.image = UIImage(systemName: "photo")
-        MemoImage.sd_cancelCurrentImageLoad() // ✅ important
+        MemoImage.sd_cancelCurrentImageLoad()
     }
 
     

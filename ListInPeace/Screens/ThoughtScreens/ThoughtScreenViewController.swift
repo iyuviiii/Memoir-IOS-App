@@ -21,7 +21,7 @@ class ThoughtScreenViewController: UIViewController {
     var thoughts: [Thought] = []
    
 //MARK: -  Outlets
-    // mutable data source
+    
     
     @IBOutlet weak var LabeImg: UIImageView!
     @IBOutlet weak var MainView: UIView!
@@ -32,6 +32,7 @@ class ThoughtScreenViewController: UIViewController {
     
     
 //     MARK: - ViewDidload
+   
     override func viewDidLoad() {
         super.viewDidLoad()
       
@@ -102,7 +103,7 @@ class ThoughtScreenViewController: UIViewController {
                 
                 guard let documents = snapshot?.documents else { return }
 
-                // MAP DATA
+            
                 self.thoughts = documents.compactMap {
                     Thought(document: $0)
                 }
@@ -121,8 +122,6 @@ class ThoughtScreenViewController: UIViewController {
                             .hasPrefix(searchText)
                     }
                 }
-
-                // UI UPDATE
                 DispatchQueue.main.async {
                     self.ThoughtTbl.reloadData()
                 }
@@ -165,16 +164,10 @@ class ThoughtScreenViewController: UIViewController {
         SearchBar.searchTextField.backgroundColor = UIColor.systemGray5.withAlphaComponent(0.4)
         SearchBar.searchTextField.textColor = .label
         SearchBar.searchTextField.leftView?.tintColor = .secondaryLabel
-        
-        // rounded
         SearchBar.searchTextField.layer.cornerRadius = 16
         SearchBar.searchTextField.clipsToBounds = true
-        
-        // border (optional)
         SearchBar.searchTextField.layer.borderWidth = 0.5
         SearchBar.searchTextField.layer.borderColor = UIColor.secondaryLabel.cgColor
-        
-        // background remove
         SearchBar.backgroundImage = UIImage()
         SearchBar.searchBarStyle = .minimal
     }
@@ -214,7 +207,7 @@ extension ThoughtScreenViewController: UITableViewDelegate {
             ? filteredThoughts[indexPath.section]
             : thoughts[indexPath.section]
     
-        // tera existing selection logic
+        // Selection logic
         if selectedIndex == indexPath {
             selectedIndex = nil
         } else {
@@ -228,7 +221,7 @@ extension ThoughtScreenViewController: UITableViewDelegate {
         openDetail(thought: thought)
     }
   
-//           Swipe Actions (Delete)
+//           Swipe Actions (Delete only)
     func tableView(_ tableView: UITableView,trailingSwipeActionsConfigurationForRowAt indexPath: IndexPath ) -> UISwipeActionsConfiguration? {
 
         let deleteAction = UIContextualAction(style: .destructive, title: "Delete") { _,_, completion in
@@ -270,13 +263,11 @@ extension ThoughtScreenViewController: UITableViewDataSource {
         
         let thought = isSearching ? filteredThoughts[indexPath.section] : thoughts[indexPath.section]
         
-        // pass selection state
+   
         cell.configure(with: thought, isSelected: selectedIndex == indexPath)
         
         cell.selectionStyle = .none
         cell.backgroundColor = .clear
-        
-        // ONLY THIS (clean styling)
         cell.layer.cornerRadius = 16
         cell.layer.shadowOpacity = 0.18
         cell.layer.shadowRadius = 6

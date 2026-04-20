@@ -52,23 +52,22 @@ class DetailViewController: UIViewController {
         isEditingMode.toggle()
         
         if isEditingMode {
-            // EDIT MODE
+      
             MemoryText.isEditable = true
             MemoryText.becomeFirstResponder()
             
             navigationItem.rightBarButtonItem?.title = "Save"
             
-            //  border ON
-            MemoryText.layer.borderWidth = 1.5
+           MemoryText.layer.borderWidth = 1.5
             
         } else {
-            // SAVE MODE
+        
             MemoryText.isEditable = false
             MemoryText.resignFirstResponder()
             
             navigationItem.rightBarButtonItem?.title = "Edit"
             
-            //  border OFF
+       
             MemoryText.layer.borderWidth = 0
             
             saveUpdatedThought()
@@ -76,7 +75,7 @@ class DetailViewController: UIViewController {
     }
     func setupBackground() {
             
-            backgroundImageView.image = UIImage(named: "Smog") // placeholder
+            backgroundImageView.image = UIImage(named: "Smog")
             
             view.insertSubview(backgroundImageView, at: 0)
             
@@ -92,7 +91,7 @@ class DetailViewController: UIViewController {
             backgroundImageView.contentMode = .scaleAspectFill
             backgroundImageView.clipsToBounds = true
             
-            // overlay (darken for readability)
+            // overlaying for readability
             let overlay = UIView()
             overlay.backgroundColor = UIColor.black.withAlphaComponent(0.3)
             overlay.translatesAutoresizingMaskIntoConstraints = false
