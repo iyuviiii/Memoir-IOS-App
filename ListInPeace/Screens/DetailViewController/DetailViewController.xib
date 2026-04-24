@@ -14,6 +14,7 @@
                 <outlet property="CategoryVIew" destination="qsm-Ip-C4c" id="k04-QK-Dc4"/>
                 <outlet property="Categorylabel" destination="Amq-Q7-hWn" id="vRG-UE-Psf"/>
                 <outlet property="ImageCardContainer" destination="ruW-9a-UMg" id="RxE-Sf-Tnl"/>
+                <outlet property="Imageheight" destination="u3S-Vl-Afy" id="q2o-47-D5Q"/>
                 <outlet property="MemoTextCard" destination="pyH-RW-JMV" id="Q9F-fI-rdE"/>
                 <outlet property="MemoryText" destination="5yI-lA-cI5" id="TT7-00-Kfu"/>
                 <outlet property="SavedImage" destination="lqa-nt-0fr" id="wFe-dM-sap"/>

@@ -26,15 +26,14 @@ class AddScreenViewController: UIViewController {
     @IBOutlet weak var MemoImage: UIImageView!
     @IBOutlet weak var CamButton: UIButton!
     @IBOutlet weak var IdeaTextView: UITextView!
-    @IBOutlet weak var ButtonBlur: UIVisualEffectView!
+
     
     override func viewDidLoad() {
         super.viewDidLoad()
        
-        setupUI()
+         setupUI()
         setupPlaceholder()
-        setupBlur()
-        setupCategoryMenu() 
+        setupCategoryMenu()
         setupBackground()
         applyGlassEffect(to: ImageContainer)
         applyGlassEffect(to: CategoryContainerView)
@@ -61,26 +60,14 @@ class AddScreenViewController: UIViewController {
     
     
     @objc func keyboardWillShow(_ notification: Notification) {
-        
-        guard let keyboardFrame = notification.userInfo?[UIResponder.keyboardFrameEndUserInfoKey] as? CGRect else { return }
-        
-        let keyboardHeight = keyboardFrame.height
-        
-        IdeaTextView.contentInset.bottom = keyboardHeight
-        IdeaTextView.verticalScrollIndicatorInsets.bottom = keyboardHeight
-        
         ImageContainer.isHidden = true
         
         UIView.animate(withDuration: 0.3) {
             self.view.layoutIfNeeded()
         }
     }
-   
+
     @objc func keyboardWillHide(_ notification: Notification) {
-        
-        IdeaTextView.contentInset.bottom = 0
-        IdeaTextView.verticalScrollIndicatorInsets.bottom = 0
-        
         ImageContainer.isHidden = false
         
         UIView.animate(withDuration: 0.3) {
@@ -97,12 +84,6 @@ class AddScreenViewController: UIViewController {
     }
     
     
-    override func viewDidLayoutSubviews() {
-        super.viewDidLayoutSubviews()
-        
-        ButtonBlur.layer.cornerRadius = ButtonBlur.frame.height / 2
-        ButtonBlur.clipsToBounds = true
-    }
     
     @IBAction func CameraButton(_ sender: UIButton) {
         showImagePickerOptions()
@@ -342,6 +323,8 @@ extension AddScreenViewController {
         ImageContainer.clipsToBounds = false
         
         // TextView
+        IdeaTextView.font = UIFont.systemFont(ofSize: 25)
+        IdeaTextView.textContainerInset = UIEdgeInsets(top: 8, left: 4, bottom: 8, right: 4)
         IdeaTextView.backgroundColor = .clear
         IdeaTextView.layer.borderWidth = 1.0
         IdeaTextView.layer.borderColor = UIColor.lightGray.cgColor
@@ -356,35 +339,22 @@ extension AddScreenViewController {
     func setupPlaceholder() {
         placeholderLabel.text = "Write your thought..."
         placeholderLabel.textColor = .secondaryLabel
-        placeholderLabel.font = UIFont.systemFont(ofSize: 25)
+        placeholderLabel.font = UIFont.systemFont(ofSize: 20)
+        placeholderLabel.font = IdeaTextView.font
+        
         
         IdeaTextView.addSubview(placeholderLabel)
         placeholderLabel.translatesAutoresizingMaskIntoConstraints = false
         
         NSLayoutConstraint.activate([
             placeholderLabel.topAnchor.constraint(equalTo: IdeaTextView.topAnchor, constant: 8),
-            placeholderLabel.leadingAnchor.constraint(equalTo: IdeaTextView.leadingAnchor, constant: 8)
+
+            placeholderLabel.leadingAnchor.constraint(equalTo: IdeaTextView.leadingAnchor, constant: 10)
         ])
         
         placeholderLabel.isHidden = !IdeaTextView.text.isEmpty
     }
-    
-    func setupBlur() {
-        ButtonBlur.effect = UIBlurEffect(style: .systemThinMaterialLight)
         
-        ButtonBlur.backgroundColor = UIColor.systemTeal.withAlphaComponent(1)
-        
-        // Inner border (glass edge)
-        ButtonBlur.layer.borderWidth = 0.6
-        ButtonBlur.layer.borderColor = UIColor.white.withAlphaComponent(1).cgColor
-        
-        // Outer glow (concentric)
-        ButtonBlur.layer.shadowColor = UIColor.systemBlue.cgColor
-        ButtonBlur.layer.shadowOpacity = 0.6
-        ButtonBlur.layer.shadowRadius = 10
-        ButtonBlur.layer.shadowOffset = .zero
-    }
-    
     func setupBackground() {
         let bgImageView = UIImageView(frame: view.bounds)
         bgImageView.image = UIImage(named: "Subs")
