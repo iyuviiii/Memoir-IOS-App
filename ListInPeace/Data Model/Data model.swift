@@ -15,7 +15,8 @@ struct Thought {
     var category: String
     let date: Timestamp
     var imageUrl: String?   
-
+    var isPinned: Bool = false
+    
     // INIT
     init(
         id: String = UUID().uuidString,

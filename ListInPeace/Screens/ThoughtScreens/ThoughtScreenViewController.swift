@@ -222,17 +222,40 @@ extension ThoughtScreenViewController: UITableViewDelegate {
     }
   
 //           Swipe Actions (Delete only)
+   
+    func tableView(_ tableView: UITableView,leadingSwipeActionsConfigurationForRowAt indexPath: IndexPath) -> UISwipeActionsConfiguration? {
+
+        let pinAction = UIContextualAction(style: .normal, title: "Pin") { _,_, completion in
+            
+            var thought = self.isSearching
+                ? self.filteredThoughts[indexPath.section]
+                : self.thoughts[indexPath.section]
+            
+            // Toggle pin state
+            thought.isPinned.toggle()
+            
+            // Update Firestore
+            self.db.collection("thoughts")
+                .document(thought.id)
+                .updateData(["isPinned": thought.isPinned])
+            
+            completion(true)
+        }
+        
+        pinAction.image = UIImage(systemName: "pin.fill")
+        pinAction.backgroundColor = .systemOrange
+        
+        return UISwipeActionsConfiguration(actions: [pinAction])
+    }
+    
     func tableView(_ tableView: UITableView,trailingSwipeActionsConfigurationForRowAt indexPath: IndexPath ) -> UISwipeActionsConfiguration? {
 
         let deleteAction = UIContextualAction(style: .destructive, title: "Delete") { _,_, completion in
 
             let thought = self.isSearching
-                ? self.filteredThoughts[indexPath.section]
-                : self.thoughts[indexPath.section]
+                ? self.filteredThoughts[indexPath.section] : self.thoughts[indexPath.section]
 
-            self.db.collection("thoughts")
-                .document(thought.id)
-                .delete()
+            self.db.collection("thoughts").document(thought.id).delete()
 
             completion(true)
         }

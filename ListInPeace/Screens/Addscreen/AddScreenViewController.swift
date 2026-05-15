@@ -31,7 +31,7 @@ class AddScreenViewController: UIViewController {
     override func viewDidLoad() {
         super.viewDidLoad()
        
-         setupUI()
+        setupUI()
         setupPlaceholder()
         setupCategoryMenu()
         setupBackground()
@@ -245,7 +245,7 @@ class AddScreenViewController: UIViewController {
     }
     func handleCustomCategory() {
         
-        let isPremium = false 
+        let isPremium = false
         
         if isPremium {
             showAddCategoryAlert()
